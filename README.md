@@ -1,5 +1,7 @@
 # R.OS v3.1 — Verde Mantis
 
+> 🌐 **Live Demo:** [https://rg100152.github.io/R.os/](https://rg100152.github.io/R.os/)
+
 <p align="center">
   <img src="assets/banner.png" alt="R.OS banner" width="100%" />
 </p>
