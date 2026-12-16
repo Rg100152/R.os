@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>R.OS v3.1 — Research Paper</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: "DejaVu Sans", "Liberation Sans", sans-serif; font-size: 11pt; line-height: 1.6; color: #1a1a1a; }
+  h1 { font-size: 20pt; color: #0a3d1f; border-bottom: 2px solid #39ff14; padding-bottom: 6px; }
+  h2 { font-size: 14pt; color: #0a3d1f; margin-top: 18px; }
+  h3 { font-size: 12pt; color: #1a1a1a; }
+  p { margin: 8px 0; text-align: justify; }
+  .abstract { background: #f0f7f2; padding: 14px; border-left: 4px solid #39ff14; margin: 14px 0; }
+  .keywords { font-style: italic; font-size: 10pt; color: #555; }
+  figure { margin: 14px 0; text-align: center; }
+  figure img { max-width: 100%; border: 1px solid #ccc; border-radius: 4px; }
+  figcaption { font-size: 9pt; color: #555; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 10pt; }
+  th, td { border: 1px solid #ccc; padding: 6px 8px; text-align: left; }
+  th { background: #e8f5e9; }
+  code { font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; background: #f5f5f5; padding: 1px 4px; border-radius: 2px; }
+  .header { text-align: center; margin-bottom: 20px; }
+  .header img { width: 80px; }
+  .authors { font-size: 11pt; color: #333; margin: 4px 0; }
+  .affil { font-size: 9pt; color: #666; font-style: italic; }
+  ul { margin: 6px 0 6px 20px; }
+  li { margin: 3px 0; }
+  .footer { font-size: 8pt; color: #888; text-align: center; margin-top: 20px; border-top: 1px solid #ccc; padding-top: 6px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <img src="assets/logo.png" alt="R.OS logo" />
+  <h1>R.OS v3.1 — Verde Mantis: A Browser-Based Cyber Android Web Operating System</h1>
+  <div class="authors"><b>RAJ GAUTAM</b></div>
+  <div class="affil">Veer Bahadur Singh Purvanchal University, Jaunpur, Uttar Pradesh, India</div>
+  <div class="affil">GitHub: <a href="https://github.com/Rg100152/R.os">github.com/Rg100152/R.os</a> · Live Demo: <a href="https://rg100152.github.io/R.os/">rg100152.github.io/R.os</a></div>
+</div>
+
+<h2>Abstract</h2>
+<div class="abstract">
+  R.OS v3.1 (Verde Mantis) is a single-file, browser-based cyber-themed operating system that emulates an Android-style desktop environment. Built entirely with vanilla HTML, CSS, and JavaScript, it requires no build step, no external dependencies, and works fully offline. The system ships with over 100 mini-applications spanning system monitoring, network analysis, security tools, developer utilities, media, and games. Each application is also available as a standalone HTML page. This paper describes the architecture, design decisions, feature set, implementation details, and deployment strategy of R.OS v3.1.
+</div>
+<div class="keywords"><b>Keywords:</b> Web OS, browser-based operating system, single-file application, cyber security, offline-capable, JavaScript, SVG icons, GitHub Pages.</div>
+
+<h2>1. Introduction</h2>
+<p>Modern web browsers have evolved into powerful runtime environments capable of hosting complete operating-system-like experiences. R.OS v3.1 leverages this capability to deliver a self-contained, cyber-themed desktop environment that runs entirely client-side. Unlike traditional web applications that depend on servers, frameworks, and build pipelines, R.OS is delivered as a single HTML file of approximately 135 KB.</p>
+<p>The primary goals of R.OS are: (1) zero-dependency deployment, (2) offline functionality, (3) a rich set of working mini-applications, (4) unique visual identity without relying on emoji or external icon libraries, and (5) ease of distribution via static hosting.</p>
+
+<h2>2. System Architecture</h2>
+<p>R.OS follows a layered architecture consisting of four main layers:</p>
+<ul>
+  <li><b>Presentation Layer</b> — HTML structure, CSS design tokens, SVG icons, wallpaper system, and screen management (boot, lock, OS desktop).</li>
+  <li><b>Application Layer</b> — 101 mini-apps implemented as builder functions that render into a shared app container.</li>
+  <li><b>Service Layer</b> — telemetry collection, localStorage persistence, theme management, and status bar updates.</li>
+  <li><b>Asset Layer</b> — 10 wallpapers, 100 avatar images, favicon, and standalone app pages.</li>
+</ul>
+<p>The boot sequence initializes telemetry, loads the theme, renders the desktop grid, and runs an animated boot log before transitioning to the lock screen. The user unlocks to reach the desktop, where apps can be launched in floating windows.</p>
+
+<figure>
+  <img src="assets/boot.png" alt="Boot screen" />
+  <figcaption>Figure 1: Boot screen showing the animated boot log and progress bar.</figcaption>
+</figure>
+
+<h2>3. Design System</h2>
+<p>R.OS uses a dark cyber aesthetic built on CSS custom properties (design tokens). Key tokens include accent color (default green #39ff14), background layers, border styles, and glow effects. Four accent themes are supported: Green, Cyan, Amber, and Red.</p>
+<p>Icons are hand-crafted SVGs — no emoji, no external icon fonts. Each app receives one of twelve distinct icon compositions (bar charts, terminal prompts, shields, WiFi signals, magnifying glasses, globes, notepads, calculators, clocks, waveforms, code brackets, gears), colored by category palette.</p>
+<p>Wallpapers are bundled as 10 JPEG images. The selected wallpaper persists across sessions via localStorage.</p>
+
+<figure>
+  <img src="assets/home.png" alt="Home screen" />
+  <figcaption>Figure 2: Home screen showing the app grid with unique SVG icons and readable labels.</figcaption>
+</figure>
+
+<h2>4. Application Framework</h2>
+<p>Each app is defined in an <code>APP_DEFS</code> array with id, title, description, and category. A builder function (e.g., <code>buildSysInfo</code>, <code>buildTerminal</code>) renders the app UI into a container. A mapping function assigns builders to app ids, falling back to a generic builder for apps without a specialized implementation.</p>
+<p>Core apps with specialized UIs: SysInfo, Terminal, 5Code Vault, Nmap GUI, PacketSniff, WiFi Audit, OSINT Trace, R-Net Browser, CyberPad, GitHub Dev (removed in favor of About Dev), About Dev, Profile Creator.</p>
+<p>Every app is also exported as a standalone HTML file in <code>apps/</code>, sharing <code>shared.css</code> and <code>shared.js</code>, allowing direct access without the OS shell.</p>
+
+<h2>5. Key Features</h2>
+<h3>5.1 App Search</h3>
+<p>A search bar above the desktop grid filters apps by title, category, and description in real time. A "No apps found" message appears when nothing matches.</p>
+
+<h3>5.2 Quick Settings Shade</h3>
+<p>A slide-down shade provides WiFi/VPN toggles, brightness slider, accent theme selector, wallpaper picker (10 thumbnails), and an About Developer section.</p>
+
+<figure>
+  <img src="assets/shade.png" alt="Quick settings shade" />
+  <figcaption>Figure 3: Quick Settings shade with wallpaper picker and profile sections.</figcaption>
+</figure>
+
+<h3>5.3 Profile Creator</h3>
+<p>Users enter any name and choose Auto/Male/Female gender. Auto mode detects gender via genderize.io (with a 2-second timeout fallback) and a built-in name database. A profile card is generated with a random avatar (from 100 bundled images), age, city, and bio. The created profile persists and is reflected in the About Developer section.</p>
+
+<h3>5.4 GitHub Profile Card</h3>
+<p>The About Developer section fetches and displays the developer's GitHub profile (Rg100152 / RAJ GAUTAM) including avatar, bio, followers, and recent repositories.</p>
+
+<figure>
+  <img src="assets/app.png" alt="About Dev app" />
+  <figcaption>Figure 4: About Dev app showing the embedded GitHub profile.</figcaption>
+</figure>
+
+<h2>6. Performance and Size</h2>
+<table>
+  <tr><th>File</th><th>Size</th></tr>
+  <tr><td>index.html</td><td>135 KB</td></tr>
+  <tr><td>shared.css</td><td>11.5 KB</td></tr>
+  <tr><td>shared.js</td><td>83 KB</td></tr>
+  <tr><td>favicon.ico</td><td>2.6 KB</td></tr>
+  <tr><td>Total (main)</td><td>~135 KB (under 250 KB budget)</td></tr>
+</table>
+<p>The OS boots in under 3 seconds in headless Chrome. All 101 standalone app pages load without console errors.</p>
+
+<h2>7. Deployment</h2>
+<p>R.OS is deployed to GitHub Pages at <a href="https://rg100152.github.io/R.os/">https://rg100152.github.io/R.os/</a>. The repository is public and includes a v3.1 release with a downloadable zip. No server-side code is required.</p>
+
+<h2>8. Security Considerations</h2>
+<p>The OS runs entirely client-side. The Profile Creator uses the public genderize.io API with a timeout and falls back to local heuristics. No user data is transmitted except optional GitHub profile lookups. localStorage is used for persistence only.</p>
+
+<h2>9. Conclusion</h2>
+<p>R.OS v3.1 demonstrates that a full desktop-like operating system experience can be delivered as a single, self-contained HTML file. With 101 working apps, unique icons, offline capability, and a cyber aesthetic, it serves as both a functional tool and a showcase of modern web platform capabilities.</p>
+
+<h2>References</h2>
+<ul>
+  <li>R.OS Repository: <a href="https://github.com/Rg100152/R.os">https://github.com/Rg100152/R.os</a></li>
+  <li>Live Demo: <a href="https://rg100152.github.io/R.os/">https://rg100152.github.io/R.os/</a></li>
+  <li>genderize.io API: <a href="https://genderize.io">https://genderize.io</a></li>
+  <li>GitHub REST API: <a href="https://docs.github.com/en/rest">https://docs.github.com/en/rest</a></li>
+  <li>randomuser.me (avatar source): <a href="https://randomuser.me">https://randomuser.me</a></li>
+</ul>
+
+<div class="footer">
+  R.OS v3.1 — Verde Mantis · Research Paper · RAJ GAUTAM · 2026
+</div>
+
+</body>
+</html>
+EOF
+echo "written"

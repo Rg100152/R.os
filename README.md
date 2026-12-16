@@ -97,6 +97,10 @@ Switch accent color from Quick Settings: **Green (default)**, Cyan, Amber, Red. 
 
 Repository: [github.com/Rg100152/R.os](https://github.com/Rg100152/R.os)
 
+## 📄 Research Paper
+
+A full research paper (PDF) describing the architecture, design, and implementation is available: [research.pdf](research.pdf)
+
 ## 📄 License
 
 MIT — free to use, modify and share.
