@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WiFi Audit — R.OS</title>
+<link rel="icon" href="../favicon.ico" type="image/x-icon" />
+<link rel="stylesheet" href="../shared.css" />
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← R.OS</a><span>WiFi Audit</span></div>
+<div class="app-body" id="appBody"></div>
+<script src="../shared.js"></script>
+<script>
+(async()=>{
+  await readTelemetry();
+  const def={id:'wifi_audit',title:'WiFi Audit',desc:'Network app',cat:'Network'};
+  try { buildGeneric(document.getElementById('appBody'), def); }
+  catch(e){ document.getElementById('appBody').innerHTML='<div class="card"><h4>Error</h4><pre>'+escapeHtml(String(e&&e.stack||e))+'</pre></div>'; }
+})();
+</script>
+</body>
+</html>
