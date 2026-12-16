@@ -1817,9 +1817,27 @@ function buildAboutDev(container, def){
 
 /* ═════════════════ DEV PROFILE (GITHUB) ═════════════════ */
 function fetchDevProfile(){
-  const user = 'Rg100152';
   const out = $('devOut');
   if(!out) return;
+  const saved = storage.get('ros_lastprofile', null);
+  if(saved && saved.name){
+    out.innerHTML = `
+      <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg-card)">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div style="width:96px;height:96px;border-radius:50%;border:3px solid var(--accent);overflow:hidden;flex-shrink:0;background:var(--bg-deep)">
+            <img src="${escapeHtml(saved.avatar)}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.onerror=null;this.src='avatars/male_00.jpg'" />
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:18px;font-weight:700;color:var(--accent)">${escapeHtml(saved.name)}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${escapeHtml(saved.gender==='male'?'Male':'Female')} &middot; ${saved.age} yrs</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.5">${escapeHtml(saved.bio)}</div>
+            <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${escapeHtml(saved.city)}</div>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+  const user = 'Rg100152';
   out.innerHTML = '<div style="color:var(--text-muted);font-size:11px">Loading...</div>';
   fetch('https://api.github.com/users/'+user)
     .then(r=>{ if(!r.ok) throw new Error('not found ('+r.status+')'); return r.json(); })
@@ -1895,18 +1913,22 @@ async function createProfile(){
   const bio = bios[gender][Math.floor(Math.random()*bios[gender].length)];
   if(out){
     out.innerHTML = `
-      <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px">
-        <img src="${avatar}" style="width:72px;height:72px;border-radius:50%;border:2px solid var(--accent);object-fit:cover" onerror="this.src='avatars/${gender}_00.jpg'" />
-        <div>
-          <div style="font-size:16px;font-weight:700">${escapeHtml(name)}</div>
-          <div style="font-size:11px;color:var(--text-muted)">${gender==='male'?'Male':'Female'} · ${age} yrs</div>
-          <div style="font-size:11px;color:var(--text-secondary);margin-top:2px">${escapeHtml(bio)}</div>
-          <div style="font-size:10px;color:var(--text-muted);margin-top:2px">${city}</div>
+      <div style="border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--bg-card)">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div style="width:96px;height:96px;border-radius:50%;border:3px solid var(--accent);overflow:hidden;flex-shrink:0;background:var(--bg-deep)">
+            <img src="${avatar}" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.onerror=null;this.src='avatars/${gender}_00.jpg'" />
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:18px;font-weight:700;color:var(--accent)">${escapeHtml(name)}</div>
+            <div style="font-size:11px;color:var(--text-muted);margin-top:2px">${gender==='male'?'Male':'Female'} &middot; ${age} yrs &middot; ${escapeHtml(city)}</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:6px;line-height:1.5">${escapeHtml(bio)}</div>
+          </div>
         </div>
       </div>`;
   }
   // persist last created
   storage.set('ros_lastprofile', {name,gender,avatar,age,city,bio});
+  fetchDevProfile();
 }
 function wireProfileCreator(){
   const btn = $('pcCreate');
